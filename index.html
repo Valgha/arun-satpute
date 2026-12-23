@@ -19,7 +19,6 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<canvas id="sky" aria-hidden="true"></canvas>
 
 <header id="top">
   <a class="brand" href="#hero"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 27C6 12 12 5 25 5c0 11-4 18-19 22z" fill="currentColor"/><circle cx="17" cy="14" r="3" fill="#fff"/></svg><span>Arun Satpute</span></a>
@@ -31,29 +30,30 @@
 </header>
 
 <main id="main">
-<section id="hero" data-scene="0">
-  <h1>Sarees and silks from India, made in your colours</h1>
+<section id="hero">
+  <div id="slides"><img class="on" alt="Red saree with sequin and thread embroidery" fetchpriority="high" sizes="max(100vw,150vh)" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Saree_Designs.jpg/1920px-Saree_Designs.jpg" data-photo="red"></div>
+  <div class="over"><h1>Sarees and silks from India, made in your colours</h1>
   <p>Sarees, silk, blankets, shirting and suiting for importers, boutiques and wholesalers.</p>
-  <div class="links"><a class="go" href="#studio">Colour a saree <i></i></a><a class="go" href="#collection">See the collection <i></i></a></div>
+  <div class="links"><a class="go" href="#studio">Colour a saree <i></i></a><a class="go" href="#collection">See the collection <i></i></a></div></div>
+  <div class="ctl"><span id="cap"></span><button id="pause" type="button">Pause</button></div>
 </section>
 
-<section id="intro" data-scene="1">
-  <p class="big">Choose the cloth. Change the body, the border and the zari. We take that exact combination to the loom and ship it to you.</p>
+<section id="intro">
+  <p class="big">Choose the cloth and the colour. We take that combination to the loom and ship it to you.</p>
+  <figure class="i1"><img data-photo="hand" loading="lazy" sizes="(max-width:900px) 100vw, 45vw" alt="Hands with henna resting on a yellow silk saree with gold motifs"></figure>
+  <figure class="i2"><img data-photo="pink" loading="lazy" sizes="(max-width:900px) 100vw, 50vw" alt="Folded pink and green silk sarees with zari borders"></figure>
 </section>
 
 <section id="studio" aria-labelledby="st">
-  <div class="stage"><canvas id="saree" role="img" aria-label="Live preview of the selected fabric"></canvas><p id="hint">Drag to turn</p></div>
+  <div class="stage"><canvas id="saree" role="img" aria-label="Photograph of the selected fabric in the chosen colour"></canvas><p id="hint">Loading photo…</p></div>
   <div class="panel">
     <h2 id="st">Colour studio</h2>
     <p id="now" aria-live="polite"></p>
     <label class="fld" for="pick">Fabric</label><select id="pick"></select>
-    <div class="fld" id="lp">Looks</div><div class="looks" id="looks" role="group" aria-labelledby="lp"></div>
-    <div class="fld row"><span>Colour</span><span class="seg" role="group" aria-label="Part to colour" id="part"><button data-v="body" aria-pressed="true">Body</button><button data-v="edge" aria-pressed="false">Border</button></span></div>
-    <div class="dots" id="dots" role="group" aria-label="Colours"></div>
-    <div class="fld" id="lm">Pattern</div><div class="chips" id="motif" role="group" aria-labelledby="lm"></div>
-    <div class="two"><div><div class="fld" id="lz">Zari</div><div class="chips" id="zari" role="group" aria-labelledby="lz"></div></div>
-    <div><div class="fld" id="lv">View</div><div class="chips" id="view" role="group" aria-labelledby="lv"></div></div></div>
-    <div class="acts"><button class="btn" id="add">Add to enquiry</button><button class="btn line" id="mix">Surprise me</button><button class="btn line" id="save">Save image</button></div>
+    <div class="fld" id="lc">Colour</div>
+    <div class="dots" id="dots" role="group" aria-labelledby="lc"></div>
+    <div id="zbox"><div class="fld" id="lz">Zari</div><div class="chips" id="zari" role="group" aria-labelledby="lz"></div></div>
+    <div class="acts"><button class="btn" id="add">Add to enquiry</button><button class="btn line" id="mix">Surprise me</button><button class="btn line" id="orig">Original colour</button><button class="btn line" id="save">Save image</button></div>
   </div>
 </section>
 
@@ -61,17 +61,17 @@
   <div class="head"><h2 id="co">The collection</h2>
   <div class="tools"><div class="tabs" id="tabs" role="group" aria-label="Filter by category"></div><input id="find" type="search" placeholder="Search cotton, ikat, wool…" aria-label="Search the collection"></div></div>
   <div id="grid"></div>
-  <p class="small">Pictures here are digital previews. Fibre, width and weight are typical, and are confirmed with a physical swatch and a written quotation.</p>
+  <p class="small">Photos show the type of cloth, not stock on hand, and other shades are digital previews on the photo. Fibre, width and weight are confirmed with a physical swatch and a written quotation.</p>
 </section>
 
 <section id="craft" aria-labelledby="cr">
   <div class="txt"><h2 id="cr">Woven thread by thread</h2><p>A saree is one unbroken length of cloth. The body, the border and the pallu are planned together, so in a woven saree the colours are settled before the first thread crosses the loom.</p></div>
-  <figure class="f1"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Shelves_from_a_Saree_shop_%286543977625%29.jpg/1280px-Shelves_from_a_Saree_shop_%286543977625%29.jpg" alt="Shelves stacked with folded silk sarees in dozens of colours"><figcaption>Folded sarees on a shop’s shelves</figcaption></figure>
-  <figure class="f2"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/A_silk_saree_loom_in_Kumbakonam%2C_Tamil_Nadu.jpg/960px-A_silk_saree_loom_in_Kumbakonam%2C_Tamil_Nadu.jpg" alt="A blue and gold silk saree on a handloom"><figcaption>A silk saree on the loom, Kumbakonam</figcaption></figure>
-  <figure class="f3"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Mysore_Silk_Saree.jpg/1280px-Mysore_Silk_Saree.jpg" alt="Red silk with a gold mango border"><figcaption>Mango motifs on Mysore silk</figcaption></figure>
+  <figure class="f1"><img data-photo="shelves" loading="lazy" sizes="(max-width:900px) 100vw, 55vw" alt="Shelves stacked with folded silk sarees in dozens of colours"><figcaption>Folded sarees on a shop’s shelves</figcaption></figure>
+  <figure class="f2"><img data-photo="loom" loading="lazy" sizes="(max-width:900px) 100vw, 33vw" alt="A blue and gold silk saree on a handloom"><figcaption>A silk saree on the loom, Kumbakonam</figcaption></figure>
+  <figure class="f3"><img data-photo="mysore" loading="lazy" sizes="(max-width:900px) 100vw, 60vw" alt="Red silk with a gold mango border"><figcaption>Mango motifs on Mysore silk</figcaption></figure>
 </section>
 
-<section id="export" aria-labelledby="ex" data-scene="2">
+<section id="export" aria-labelledby="ex">
   <h2 id="ex">From your enquiry to your port</h2>
   <ol class="steps">
     <li><h3>Enquire</h3><p>Pick fabrics and colours here. Tell us the quantity and the country.</p></li>
@@ -87,7 +87,8 @@
   </div>
 </section>
 
-<section id="contact" aria-labelledby="ct" data-scene="3">
+<section id="contact" aria-labelledby="ct">
+  <img class="bgp" data-photo="fringe" loading="lazy" sizes="100vw" alt="">
   <div class="who"><h2 id="ct">Contact Arun Satpute</h2><p>Tell us what you need and where it’s going.</p><dl id="reach"></dl></div>
   <form id="form" novalidate>
     <h3>Your enquiry</h3>
@@ -103,8 +104,8 @@
 <footer>
   <p class="sign">Arun H Satpute</p>
   <p>Sarees, silk, blankets, shirting and suiting from India</p>
-  <details><summary>Photo credits</summary><p>From Wikimedia Commons, cropped to fit: <a href="https://commons.wikimedia.org/wiki/File:Shelves_from_a_Saree_shop_(6543977625).jpg">saree shelves</a> by screaming_monkey (<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>), <a href="https://commons.wikimedia.org/wiki/File:A_silk_saree_loom_in_Kumbakonam,_Tamil_Nadu.jpg">Kumbakonam loom</a> by Matthew T Rader (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Mysore_Silk_Saree.jpg">Mysore silk</a> by Kiranravikumar (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>).</p></details>
+  <details><summary>Photo credits</summary><p id="credits"></p></details>
 </footer>
-<script src="cloth.js"></script><script src="data.js"></script><script src="app.js"></script>
+<script src="cloth.js"></script><script src="photos.js"></script><script src="data.js"></script><script src="app.js"></script>
 </body>
 </html>
