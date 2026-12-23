@@ -191,5 +191,109 @@ window.PHOTOS = {
   "l": "CC BY-SA 4.0",
   "a": "Toxophilus",
   "p": "https://commons.wikimedia.org/wiki/File:Donegal_Tweed.JPG"
+ },
+ "ilkal": {
+  "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Weaving_ilkal_saree.jpg/330px-Weaving_ilkal_saree.jpg",
+  "w": 665,
+  "h": 969,
+  "l": "CC0",
+  "a": "T B Dinesh",
+  "p": "https://commons.wikimedia.org/wiki/File:Weaving_ilkal_saree.jpg"
+ },
+ "tant": {
+  "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Tant_Sarees_-_Phulia_2016-11-12_1871.JPG/330px-Tant_Sarees_-_Phulia_2016-11-12_1871.JPG",
+  "w": 6016,
+  "h": 4000,
+  "l": "CC BY 3.0",
+  "a": "Biswarup Ganguly",
+  "p": "https://commons.wikimedia.org/wiki/File:Tant_Sarees_-_Phulia_2016-11-12_1871.JPG"
+ },
+ "karnataka": {
+  "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Pilikula_Heritage_Village_18.jpg/330px-Pilikula_Heritage_Village_18.jpg",
+  "w": 1024,
+  "h": 576,
+  "l": "CC BY-SA 4.0",
+  "a": "Pavanaja",
+  "p": "https://commons.wikimedia.org/wiki/File:Pilikula_Heritage_Village_18.jpg"
+ },
+ "silkshawl": {
+  "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Dimasa_Tribal_Silk_Shawl.jpg/330px-Dimasa_Tribal_Silk_Shawl.jpg",
+  "w": 3120,
+  "h": 4160,
+  "l": "CC BY 4.0",
+  "a": "Gautam Daniel",
+  "p": "https://commons.wikimedia.org/wiki/File:Dimasa_Tribal_Silk_Shawl.jpg"
+ },
+ "embshawl": {
+  "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Embroidered-pashmina-shawl.jpg/330px-Embroidered-pashmina-shawl.jpg",
+  "w": 4032,
+  "h": 3024,
+  "l": "CC BY-SA 4.0",
+  "a": "AG",
+  "p": "https://commons.wikimedia.org/wiki/File:Embroidered-pashmina-shawl.jpg"
+ },
+ "paisley": {
+  "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/These_two_pieces_of_pashmina_shawls_with_work_%2835905%29.jpg/330px-These_two_pieces_of_pashmina_shawls_with_work_%2835905%29.jpg",
+  "w": 4096,
+  "h": 3072,
+  "l": "CC BY-SA 3.0",
+  "a": "The art of hand",
+  "p": "https://commons.wikimedia.org/wiki/File:These_two_pieces_of_pashmina_shawls_with_work_(35905).jpg"
+ },
+ "himroo": {
+  "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Himroo_silk_shawl_%28both_sides%29.jpg/330px-Himroo_silk_shawl_%28both_sides%29.jpg",
+  "w": 1909,
+  "h": 1980,
+  "l": "CC BY 2.0",
+  "a": "RubyGoes from Sydney, Australia",
+  "p": "https://commons.wikimedia.org/wiki/File:Himroo_silk_shawl_(both_sides).jpg"
+ },
+ "throwred": {
+  "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Burel_F%C3%A1brica_Camello_Seia_%282%29.jpg/330px-Burel_F%C3%A1brica_Camello_Seia_%282%29.jpg",
+  "w": 4066,
+  "h": 2748,
+  "l": "CC BY-SA 4.0",
+  "a": "Hipersyl",
+  "p": "https://commons.wikimedia.org/wiki/File:Burel_F%C3%A1brica_Camello_Seia_(2).jpg"
+ },
+ "stitched": {
+  "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Bangladesh_traditional_quilt.jpg/330px-Bangladesh_traditional_quilt.jpg",
+  "w": 3456,
+  "h": 4608,
+  "l": "CC BY-SA 4.0",
+  "a": "Mp3moment",
+  "p": "https://commons.wikimedia.org/wiki/File:Bangladesh_traditional_quilt.jpg"
+ },
+ "kantha": {
+  "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Kantha_%28bed_cover%29%2C_West_BengalHonolulu_Museum_of_Art_3928.1.JPG/330px-Kantha_%28bed_cover%29%2C_West_BengalHonolulu_Museum_of_Art_3928.1.JPG",
+  "w": 3532,
+  "h": 2524,
+  "l": "CC0",
+  "a": "Hiart",
+  "p": "https://commons.wikimedia.org/wiki/File:Kantha_(bed_cover)%2C_West_BengalHonolulu_Museum_of_Art_3928.1.JPG"
+ },
+ "patch": {
+  "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/%22%D0%A7%D1%83%D0%B4%D0%BE_%D0%BB%D0%BE%D1%81%D0%BA%D1%83%D1%82%D0%BD%D0%BE%D0%B5%22-_%D0%B2%D1%8B%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0_%D0%B2_%D0%94%D0%BE%D0%BC%D0%B5_%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D0%BE%D0%B3%D0%BE_%D1%82%D0%B2%D0%BE%D1%80%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B0%2C_%D0%B3%D0%BE%D1%80%D0%BE%D0%B4_%D0%9A%D0%B8%D1%80%D0%BE%D0%B2.2.jpg/330px-%22%D0%A7%D1%83%D0%B4%D0%BE_%D0%BB%D0%BE%D1%81%D0%BA%D1%83%D1%82%D0%BD%D0%BE%D0%B5%22-_%D0%B2%D1%8B%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0_%D0%B2_%D0%94%D0%BE%D0%BC%D0%B5_%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D0%BE%D0%B3%D0%BE_%D1%82%D0%B2%D0%BE%D1%80%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B0%2C_%D0%B3%D0%BE%D1%80%D0%BE%D0%B4_%D0%9A%D0%B8%D1%80%D0%BE%D0%B2.2.jpg",
+  "w": 5484,
+  "h": 4000,
+  "l": "CC BY-SA 4.0",
+  "a": "Новинская Г.",
+  "p": "https://commons.wikimedia.org/wiki/File:%22%D0%A7%D1%83%D0%B4%D0%BE_%D0%BB%D0%BE%D1%81%D0%BA%D1%83%D1%82%D0%BD%D0%BE%D0%B5%22-_%D0%B2%D1%8B%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0_%D0%B2_%D0%94%D0%BE%D0%BC%D0%B5_%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D0%BE%D0%B3%D0%BE_%D1%82%D0%B2%D0%BE%D1%80%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B0%2C_%D0%B3%D0%BE%D1%80%D0%BE%D0%B4_%D0%9A%D0%B8%D1%80%D0%BE%D0%B2.2.jpg"
+ },
+ "rolls": {
+  "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/A_five_of_Horizontal_Stripe_pattern_textiles_at_Hong_Kong.jpg/330px-A_five_of_Horizontal_Stripe_pattern_textiles_at_Hong_Kong.jpg",
+  "w": 7008,
+  "h": 4672,
+  "l": "CC BY-SA 4.0",
+  "a": "Peachyeung316",
+  "p": "https://commons.wikimedia.org/wiki/File:A_five_of_Horizontal_Stripe_pattern_textiles_at_Hong_Kong.jpg"
+ },
+ "hound": {
+  "u": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Red-white-houndstooth.jpg/330px-Red-white-houndstooth.jpg",
+  "w": 4272,
+  "h": 2848,
+  "l": "CC BY 2.0",
+  "a": "Andrea Smith from San Clemente, USA",
+  "p": "https://commons.wikimedia.org/wiki/File:Red-white-houndstooth.jpg"
  }
 };

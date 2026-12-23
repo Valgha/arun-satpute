@@ -5,9 +5,9 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const P=window.PRODUCTS, PH=window.PHOTOS, by=Object.fromEntries(P.map(p=>[p.id,p]));
 
 /* ---------- photographs ---------- */
-const url=(k,w)=>PH[k].u.replace(/330px-/,w+'px-');
+const url=(k,w)=>w<PH[k].w?PH[k].u.replace(/330px-/,w+'px-'):PH[k].u.replace('/thumb/','/').replace(/\/[^/]*330px-[^/]*$/,''); // small photos use the original file
 const wide=k=>[960,1280,1920,3840].filter(w=>w<PH[k].w);
-const fill=(img,k)=>{if(img.sizes)img.srcset=wide(k).map(w=>`${url(k,w)} ${w}w`).join(', ');img.src=url(k,1280);return img};
+const fill=(img,k)=>{if(img.sizes)img.srcset=wide(k).map(w=>`${url(k,w)} ${w}w`).concat(PH[k].w<=1280?`${url(k,9999)} ${PH[k].w}w`:[]).join(', ');img.src=url(k,1280);return img};
 $$('img[data-photo]').forEach(i=>fill(i,i.dataset.photo));
 const DEED={'CC0':'publicdomain/zero/1.0','CC BY 2.0':'licenses/by/2.0','CC BY 3.0':'licenses/by/3.0','CC BY 4.0':'licenses/by/4.0','CC BY-SA 2.0':'licenses/by-sa/2.0','CC BY-SA 3.0':'licenses/by-sa/3.0','CC BY-SA 4.0':'licenses/by-sa/4.0'};
 $('#credits').append('From Wikimedia Commons, cropped to fit, and recoloured where a shade is chosen: ');
@@ -52,6 +52,7 @@ const recolour=(src,[bh,mh],to,zari)=>{
   const {L,A,B,K,b}=src,o=new ImageData(W,H),q=o.data,t=to&&hexLab(to),bc=Math.hypot(b[1],b[2])||1;
   for(let i=0,j=0;i<L.length;i++,j+=4){let l=L[i],a=A[i],e=B[i];const k=K[i];
     if(zari!=='gold'){const z=(1-k);if(zari==='silver'){a*=1-z*.9;e*=1-z*.88;l+=z*5}else{const c=Math.hypot(a,e)/30;a+=z*13*Math.min(1,c);l-=z*3}}
+    if(t&&!mh){const c=Math.max(0,(a*b[1]+e*b[2])/(bc*bc))*(1-k);a-=c*b[1];e-=c*b[2]} // lift the old colour's cast off the pale areas
     if(t){const r=L[i]/b[0],cf=Math.min(1.25,Math.max(.25,Math.hypot(A[i],B[i])/bc)),nl=r<=1?t[0]*r:t[0]+(100-t[0])*Math.min(1,(L[i]-b[0])/(100-b[0]))*.9;
       l+=(nl-l)*k;a+=(t[1]*cf-a)*k;e+=(t[2]*cf-e)*k}
     const fy=(l+16)/116,X=.95047*G(fy+a/500),Y=G(fy),Z=1.08883*G(fy-e/200);
@@ -70,7 +71,7 @@ const theme=()=>{const c=rgb(st.body||by[st.id].tint[0]),acc=darkTo(c,.125),deep
 const press=(box,v)=>$$(box+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
 const stage=$('#saree');let near=false,job=0;
 const draw=async()=>{if(!near)return;const me=++job,p=by[st.id];try{const s=await read(p.photo,1280);if(me!==job)return;show(stage,recolour(s,p.tint,st.body,st.zari));$('#hint').textContent='Real photograph, colour previewed on screen'}catch{if(me===job)$('#hint').textContent='The photo could not load. Check your connection and pick the fabric again.'}};
-const sync=touched=>{const p=by[st.id];if(touched)theme();$('#pick').value=st.id;press('#dots',st.body||'');press('#zari',st.zari);$('#zbox').hidden=!p.tint[1];
+const sync=touched=>{const p=by[st.id];if(touched)theme();$('#pick').value=st.id;press('#dots',st.body||'');press('#zari',st.zari);$('#zbox').hidden=!p.tint[1];$('#lz').textContent=p.thread?p.thread[0].toUpperCase()+p.thread.slice(1):'Zari';
   $('#now').textContent=`${p.name}: ${cname(p,st.body)}. ${p.fibre}, ${p.spec}.`;draw()};
 const load=(id,body)=>{Object.assign(st,{id,body:body||null,zari:'gold'});if(near)$('#hint').textContent='Loading photo…';sync(true)};
 $('#pick').append(...TINT.map(p=>el('option',{value:p.id},p.name)));$('#pick').onchange=e=>load(e.target.value,st.body);
@@ -86,7 +87,7 @@ new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){near=true;o.disconnect(
 /* ---------- enquiry ---------- */
 const HEX=/^#[0-9a-f]{6}$/i;let bag=[];try{bag=JSON.parse(localStorage.getItem('satpute-enquiry-2'))||[]}catch{}
 bag=Array.isArray(bag)?bag.filter(x=>x&&by[x.id]&&(!x.body||HEX.test(x.body))):[];
-const line=x=>{const p=by[x.id];return p.name+(x.shade?', '+x.shade:p.tint?', '+cname(p,x.body)+(HEX.test(cname(p,x.body))||!x.body?'':` (${x.body})`):'')+(p.tint&&p.tint[1]?`, ${['silver','copper'].includes(x.zari)?x.zari:'gold'} zari`:'')};
+const line=x=>{const p=by[x.id];return p.name+(x.shade?', '+x.shade:p.tint?', '+cname(p,x.body)+(HEX.test(cname(p,x.body))||!x.body?'':` (${x.body})`):'')+(p.tint&&p.tint[1]?`, ${['silver','copper'].includes(x.zari)?x.zari:'gold'} ${p.thread||'zari'}`:'')};
 const dot=x=>x.body||(by[x.id].tint||['#c9a24a'])[0];
 const drawBag=()=>{try{localStorage.setItem('satpute-enquiry-2',JSON.stringify(bag))}catch{}
   $('#count').textContent=bag.length;
@@ -117,6 +118,7 @@ const tiles=[...P].sort((a,b)=>CATS.indexOf(a.cat)-CATS.indexOf(b.cat)||!!b.phot
       let me=0;const go=async c=>{t.k=c;const m=++me;if(!c){cv.style.display='none';im.style.display='';return}try{const s=await read(p.photo,960);if(m!==me)return;show(cv,recolour(s,p.tint,c,'gold'));cv.style.display='';im.style.display='none'}catch{}};
       sw('As photographed',p.tint[0],p.tint[0],()=>go(null));p.colours.forEach(c=>sw(c[0],c[1],c[1],()=>go(c[1])))}
     else pic=el('div',{className:'pic'},im);
+    if(p.cap)pic.append(el('span',{className:'tag'},p.cap));
   }else{ // no real photo yet
     let k=p.colours[0];pic=el('div',{className:'pic'},cv,el('span',{className:'tag'},'Drawn preview, photo to come'));t.shade=k[0];
     const bg=()=>pic.style.setProperty('--bg',toHex(mix(rgb(k[2]),[1,1,1],.84)));bg();
@@ -128,7 +130,7 @@ const tiles=[...P].sort((a,b)=>CATS.indexOf(a.cat)-CATS.indexOf(b.cat)||!!b.phot
   return t});
 $('#grid').append(...tiles.map(t=>t.el),el('p',{id:'none',hidden:true},'No fabric matches that search. Clear it to see everything, or ask for it in your enquiry.'));
 const filter=()=>{const q=$('#find').value.trim().toLowerCase();let n=0;for(const {p,el:e} of tiles){const ok=(cat==='All'||p.cat===cat)&&(!q||[p.name,p.fibre,p.note,p.cat,...(p.colours||[]).map(c=>c[0])].join(' ').toLowerCase().includes(q));e.style.display=ok?'':'none';n+=ok}$('#none').hidden=n>0;press('#tabs',cat)};
-for(const c of CATS){const b=el('button',{type:'button',onclick(){cat=c;filter()}},c);b.dataset.v=c;$('#tabs').append(b)}
+for(const c of CATS){const b=el('button',{type:'button',onclick(){cat=c;filter()}},c==='Silk'?'Silk and shawls':c);b.dataset.v=c;$('#tabs').append(b)}
 $('#find').oninput=filter;
 $$('[data-cat]').forEach(a=>a.addEventListener('click',()=>{cat=a.dataset.cat;$('#find').value='';filter()}));
 
