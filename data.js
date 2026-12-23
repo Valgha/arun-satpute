@@ -2,6 +2,8 @@
 window.SITE = {
   // Digits only with country code, e.g. "919876543210". While empty, the site says the number is coming soon.
   phone: "919986748019",
+  // Second number, shown for calls only. WhatsApp enquiries go to the first number.
+  phone2: "44745954505025",
   email: "",
   contact: "Arun H Satpute",
 };

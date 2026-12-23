@@ -98,6 +98,7 @@ const say=t=>$('#said').textContent=t;
 const reach=(k,...v)=>$('#reach').append(el('dt',{},k),el('dd',{},...v));
 if(SITE.phone){reach('Phone and WhatsApp',el('a',{href:'tel:+'+SITE.phone},SITE.phone.replace(/^91(\d{5})(\d{5})$/,'+91 $1 $2')));$('#send').append(el('button',{type:'button',className:'btn',id:'wa',onclick(){open(`https://wa.me/${SITE.phone}?text=`+encodeURIComponent(msg()),'_blank','noopener')}},'Send on WhatsApp'))}
 else reach('Phone and WhatsApp','Number coming soon');
+if(SITE.phone2)reach('Phone (UK)',el('a',{href:'tel:+'+SITE.phone2},SITE.phone2.replace(/^44/,'+44 ')));
 if(SITE.email){reach('Email',el('a',{href:'mailto:'+SITE.email},SITE.email));$('#send').append(el('button',{type:'button',className:'btn'+(SITE.phone?' alt':''),onclick(){location.href=`mailto:${SITE.email}?subject=`+encodeURIComponent('Export enquiry')+'&body='+encodeURIComponent(msg())}},'Send by email'))}
 $('#send').append(el('button',{type:'button',className:'btn'+(SITE.phone||SITE.email?' alt':''),async onclick(){try{await navigator.clipboard.writeText(msg());say('Enquiry copied.')}catch{say('Copying was blocked by your browser.')}}},'Copy enquiry'));
 $('#form').onsubmit=e=>e.preventDefault();
