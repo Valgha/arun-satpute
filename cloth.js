@@ -23,7 +23,7 @@ vec3 S(vec2 q){
       am*sin(ph)+.09*sin(u*5.+T*.7+v*2.)*e+.05*sin(v*5.-T*.9+u*3.)*e);
     p.x+=.03*sin(T*.5+v*2.)*e;
   } else if(shape<2.5){               // swirled swatch
-    vec2 c=(q-.5)*vec2(4.2,4.6)-vec2(.18,-.1); float r=length(c),th=atan(c.y,c.x);
+    vec2 c=(q-.5)*vec2(5.8,5.4)-vec2(.18,-.1); float r=length(c),th=atan(c.y,c.x);
     float g=exp(-r*1.25);
     float z=.30*g*smoothstep(0.,.35,r)*sin(th*5.+r*4.2+.25*sin(T*.5))+.05*sin(c.x*1.7+c.y*1.1+T*.3);
     c=R(1.5*exp(-r*1.5)+.35)*c*(1.-.35*exp(-r*2.));
@@ -174,7 +174,7 @@ function make(canvas,nx=200,ny=150){
     layer(){gl.clear(gl.DEPTH_BUFFER_BIT)},
     draw(s,t){
       const shape=SHAPE[s.shape]??1,zon=s.zari==='none'?0:1;
-      const dim=s.dim||(shape===1?[1,1.6]:shape===0?[3,1.4]:[1.9,2.1]);
+      const dim=s.dim||(shape===1?[1,1.6]:shape===0?[3,1.4]:shape===2?[2.62,2.46]:[1.9,2.1]);
       gl.uniform1f(U.T,t);gl.uniform1f(U.A,canvas.width/canvas.height);gl.uniform1f(U.shape,shape);
       gl.uniform3fv(U.pos,s.pos||[0,0,0]);gl.uniform4fv(U.rot,s.rot||[0,0,0,1]);gl.uniform2fv(U.size,s.size||[1,1]);
       gl.uniform3fv(U.body,col(s.body));gl.uniform3fv(U.edge,col(s.edge||s.body));gl.uniform3fv(U.zari,hex(ZARI[s.zari]||ZARI.gold));
