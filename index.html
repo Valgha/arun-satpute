@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arun Satpute | Indian sarees, silks and suiting for export</title>
+<meta name="description" content="Art silk, pure silk and cotton sarees, silk fabric, blankets, shirting and suiting from India. Choose the colours yourself and send an export enquiry.">
+<meta property="og:title" content="Arun Satpute | Indian sarees, silks and suiting for export">
+<meta property="og:description" content="Pick a saree, change its colours live, and send an export enquiry.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://valgha.github.io/arun-satpute/">
+<meta property="og:image" content="https://valgha.github.io/arun-satpute/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#a80f22">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a80f22'/%3E%3Cpath d='M8 25C8 12 13 6 23 6c0 9-3 15-15 19z' fill='%23fff'/%3E%3Ccircle cx='17' cy='13' r='2.4' fill='%23e8bf62'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header id="top">
+  <a class="brand" href="#hero"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 27C6 12 12 5 25 5c0 11-4 18-19 22z" fill="currentColor"/><circle cx="17" cy="14" r="3" fill="#fff"/></svg><span>Arun Satpute</span></a>
+  <nav id="nav" aria-label="Main">
+    <a href="#studio">Colour studio</a><a href="#collection" data-cat="Sarees">Sarees</a><a href="#collection" data-cat="Silk">Silk</a><a href="#collection" data-cat="Blankets">Blankets</a><a href="#collection" data-cat="Shirting">Shirting</a><a href="#collection" data-cat="Suiting">Suiting</a><a href="#export">Export</a>
+  </nav>
+  <a class="bag" href="#contact">Enquiry <b id="count">0</b></a>
+  <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
+
+<main id="main">
+<section id="hero" data-scene="0">
+  <h1>Sarees and silks from India, made in your colours</h1>
+  <p>Sarees, silk, blankets, shirting and suiting for importers, boutiques and wholesalers.</p>
+  <div class="links"><a class="go" href="#studio">Colour a saree <i></i></a><a class="go" href="#collection">See the collection <i></i></a></div>
+</section>
+
+<section id="intro" data-scene="1">
+  <p class="big">Choose the cloth. Change the body, the border and the zari. We take that exact combination to the loom and ship it to you.</p>
+</section>
+
+<section id="studio" aria-labelledby="st">
+  <div class="stage"><canvas id="saree" role="img" aria-label="Live preview of the selected fabric"></canvas><p id="hint">Drag to turn</p></div>
+  <div class="panel">
+    <h2 id="st">Colour studio</h2>
+    <p id="now" aria-live="polite"></p>
+    <label class="fld" for="pick">Fabric</label><select id="pick"></select>
+    <div class="fld" id="lp">Looks</div><div class="looks" id="looks" role="group" aria-labelledby="lp"></div>
+    <div class="fld row"><span>Colour</span><span class="seg" role="group" aria-label="Part to colour" id="part"><button data-v="body" aria-pressed="true">Body</button><button data-v="edge" aria-pressed="false">Border</button></span></div>
+    <div class="dots" id="dots" role="group" aria-label="Colours"></div>
+    <div class="fld" id="lm">Pattern</div><div class="chips" id="motif" role="group" aria-labelledby="lm"></div>
+    <div class="two"><div><div class="fld" id="lz">Zari</div><div class="chips" id="zari" role="group" aria-labelledby="lz"></div></div>
+    <div><div class="fld" id="lv">View</div><div class="chips" id="view" role="group" aria-labelledby="lv"></div></div></div>
+    <div class="acts"><button class="btn" id="add">Add to enquiry</button><button class="btn line" id="mix">Surprise me</button><button class="btn line" id="save">Save image</button></div>
+  </div>
+</section>
+
+<section id="collection" aria-labelledby="co">
+  <div class="head"><h2 id="co">The collection</h2>
+  <div class="tools"><div class="tabs" id="tabs" role="group" aria-label="Filter by category"></div><input id="find" type="search" placeholder="Search cotton, ikat, wool…" aria-label="Search the collection"></div></div>
+  <div id="grid"></div>
+  <p class="small">Pictures here are digital previews. Fibre, width and weight are typical, and are confirmed with a physical swatch and a written quotation.</p>
+</section>
+
+<section id="craft" aria-labelledby="cr">
+  <div class="txt"><h2 id="cr">Woven thread by thread</h2><p>A saree is one unbroken length of cloth. The body, the border and the pallu are planned together, so in a woven saree the colours are settled before the first thread crosses the loom.</p></div>
+  <figure class="f1"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Shelves_from_a_Saree_shop_%286543977625%29.jpg/1280px-Shelves_from_a_Saree_shop_%286543977625%29.jpg" alt="Shelves stacked with folded silk sarees in dozens of colours"><figcaption>Folded sarees on a shop’s shelves</figcaption></figure>
+  <figure class="f2"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/A_silk_saree_loom_in_Kumbakonam%2C_Tamil_Nadu.jpg/960px-A_silk_saree_loom_in_Kumbakonam%2C_Tamil_Nadu.jpg" alt="A blue and gold silk saree on a handloom"><figcaption>A silk saree on the loom, Kumbakonam</figcaption></figure>
+  <figure class="f3"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Mysore_Silk_Saree.jpg/1280px-Mysore_Silk_Saree.jpg" alt="Red silk with a gold mango border"><figcaption>Mango motifs on Mysore silk</figcaption></figure>
+</section>
+
+<section id="export" aria-labelledby="ex" data-scene="2">
+  <h2 id="ex">From your enquiry to your port</h2>
+  <ol class="steps">
+    <li><h3>Enquire</h3><p>Pick fabrics and colours here. Tell us the quantity and the country.</p></li>
+    <li><h3>Swatch and quote</h3><p>You receive a cloth sample and a written price, FOB or CIF.</p></li>
+    <li><h3>Weave</h3><p>Production starts once you approve the swatch and the proforma invoice.</p></li>
+    <li><h3>Check and pack</h3><p>Pieces are checked for shade, size and flaws, then packed to your labelling.</p></li>
+    <li><h3>Ship</h3><p>By courier for samples, by air for small orders, by sea for volume.</p></li>
+  </ol>
+  <div class="cols">
+    <div><h3>Papers with each shipment</h3><ul><li>Commercial invoice and packing list</li><li>Bill of lading or air waybill</li><li>Certificate of origin, where your customs asks for one</li><li>Fibre content and care labels to your market’s rules</li></ul></div>
+    <div><h3>Customs headings to look up</h3><table><tbody><tr><td>Silk fabric and silk sarees</td><td>5007</td></tr><tr><td>Cotton fabric</td><td>5208 to 5212</td></tr><tr><td>Art silk (filament) fabric</td><td>5407, 5408</td></tr><tr><td>Poly-viscose suiting</td><td>5515, 5516</td></tr><tr><td>Blankets</td><td>6301</td></tr></tbody></table><p class="small">A guide only. Your customs broker decides the final code and duty.</p></div>
+    <div><h3>Good to know</h3><details><summary>Can I order a colour that isn’t shown?</summary><p>Yes. Use the custom colour in the studio, or send a Pantone reference or a piece of cloth to match.</p></details><details><summary>What is the smallest order?</summary><p>It depends on the fabric and on whether the shade is in stock or dyed for you. Ask with your quantity and you’ll get a clear answer in the quotation.</p></details><details><summary>What is art silk?</summary><p>A lustrous yarn made from viscose or polyester. It looks close to silk, costs far less and is easier to care for.</p></details></div>
+  </div>
+</section>
+
+<section id="contact" aria-labelledby="ct" data-scene="3">
+  <div class="who"><h2 id="ct">Contact Arun Satpute</h2><p>Tell us what you need and where it’s going.</p><dl id="reach"></dl></div>
+  <form id="form" novalidate>
+    <h3>Your enquiry</h3>
+    <ul id="items"></ul>
+    <div class="two"><p><label for="n">Name</label><input id="n" autocomplete="name"></p><p><label for="c">Country</label><input id="c" autocomplete="country-name"></p></div>
+    <p><label for="r">Your phone or email</label><input id="r" autocomplete="email"></p>
+    <p><label for="m">Quantity and details</label><textarea id="m" rows="3"></textarea></p>
+    <div class="acts" id="send"></div><p id="said" role="status"></p>
+  </form>
+</section>
+</main>
+
+<footer>
+  <p class="sign">Arun H Satpute</p>
+  <p>Sarees, silk, blankets, shirting and suiting from India</p>
+  <details><summary>Photo credits</summary><p>From Wikimedia Commons, cropped to fit: <a href="https://commons.wikimedia.org/wiki/File:Shelves_from_a_Saree_shop_(6543977625).jpg">saree shelves</a> by screaming_monkey (<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>), <a href="https://commons.wikimedia.org/wiki/File:A_silk_saree_loom_in_Kumbakonam,_Tamil_Nadu.jpg">Kumbakonam loom</a> by Matthew T Rader (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Mysore_Silk_Saree.jpg">Mysore silk</a> by Kiranravikumar (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>).</p></details>
+</footer>
+<script src="cloth.js"></script><script src="data.js"></script><script src="app.js"></script>
+</body>
+</html>

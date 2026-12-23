@@ -1,0 +1,92 @@
+/* EDIT THIS FILE to change contact details and products. */
+window.SITE = {
+  // Digits only with country code, e.g. "919876543210". While empty, the site says the number is coming soon.
+  phone: "",
+  email: "",
+  contact: "Arun H Satpute",
+};
+
+/* colours: [name, body, border, zari]; zari is gold, silver, copper or none.
+   shape: drape, swirl or throw. size: "l" and "w" make bigger tiles in the grid. */
+(() => {
+const S={shape:'drape',bw:.12,pl:.24,sheen:1,shot:.5};
+const F={shape:'swirl',sheen:.35,shot:.1};
+window.PRODUCTS = [
+ {id:'art-brocade',cat:'Sarees',name:'Art silk brocade saree',fibre:'Art silk (viscose or polyester filament)',spec:'5.5 m saree with 0.8 m blouse piece',size:'l',
+  note:'The bridal look at a volume price. Woven lattice body with a deep mango pallu.',look:{...S,pat:'jaal'},
+  colours:[['Sindoor red','#c0121f','#7d0a1c','gold'],['Peacock','#04707c','#4a1259','gold'],['Rani pink','#d01468','#5c0b3a','gold'],['Ivory and red','#f3e9da','#b3131f','gold']]},
+ {id:'art-butti',cat:'Sarees',name:'Art silk butti saree',fibre:'Art silk',spec:'5.5 m saree with 0.8 m blouse piece',
+  note:'Small woven flowers across a lustrous ground, with a contrast border.',look:{...S,pat:'butti'},
+  colours:[['Marigold','#e79a12','#a3122b','gold'],['Leaf green','#1f7a3d','#b3124a','gold'],['Violet','#5a2394','#c71c6b','gold'],['Midnight','#16224f','#a8182a','silver']]},
+ {id:'mulberry',cat:'Sarees',name:'Mulberry silk wedding saree',fibre:'Mulberry silk with zari',spec:'5.5 m saree with 0.8 m blouse piece',size:'w',
+  note:'Heavy South Indian style silk: wide zari border, mango body, full pallu.',look:{...S,pat:'mango',bw:.17,pl:.3,sheen:1.15,shot:.8},
+  colours:[['Temple maroon','#7c0c22','#0d5c46','gold'],['Bottle green','#0b5a3c','#a3152c','gold'],['Royal blue','#1b2f9c','#b01657','gold'],['Mustard','#d8930f','#6b1140','gold']]},
+ {id:'soft-silk',cat:'Sarees',name:'Soft silk saree',fibre:'Silk or silk blend',spec:'5.5 m saree with 0.8 m blouse piece',
+  note:'Light on the shoulder, two-tone in the light, and easy to wear all day.',look:{...S,pat:'plain',bw:.09,shot:1},
+  colours:[['Rose','#d9577e','#8a1c4b','silver'],['Sky','#4f9fcf','#1d3f8f','silver'],['Pistachio','#8fb958','#3d6d2b','gold'],['Lilac','#a084ce','#5a2f91','silver']]},
+ {id:'cotton-plain',cat:'Sarees',name:'Pure cotton handloom saree',fibre:'100% cotton',spec:'5.5 m, with or without blouse piece',
+  note:'Breathable everyday cotton with a crisp contrast border and no metal thread.',look:{...S,pat:'plain',bw:.1,pl:.16,sheen:.12,shot:.05},
+  colours:[['White and red','#f6f2ea','#b80f22','none'],['Indigo','#26407f','#f0e6d2','none'],['Terracotta','#c4552d','#33211c','none'],['Moss','#6c7a34','#7b1f2c','none']]},
+ {id:'cotton-check',cat:'Sarees',name:'Cotton check saree',fibre:'100% cotton',spec:'5.5 m, with or without blouse piece',
+  note:'Bold yarn-dyed checks in the Chettinad manner, made to be washed and worn.',look:{...S,pat:'check',bw:.11,pl:.14,sheen:.14,shot:.05},
+  colours:[['Red and black','#c01a26','#2a1218','none'],['Yellow and green','#e8b41f','#1b6b43','none'],['Blue and white','#2f63b0','#eef0ee','none'],['Pink and plum','#e0568b','#57153f','none']]},
+ {id:'ilkal',cat:'Sarees',name:'Ilkal style saree',fibre:'Cotton warp with art silk or silk pallu',spec:'5.5 m to 8 m lengths',size:'w',
+  note:'North Karnataka’s own: a fine striped body with a strong red pallu.',look:{...S,pat:'pinstripe',bw:.13,pl:.27,sheen:.6,shot:.3},
+  colours:[['Indigo and red','#1c2f6b','#b5122a','gold'],['Green and red','#17603f','#b5122a','gold'],['Plum','#5d174f','#c2132f','gold'],['Charcoal','#2c2c33','#b5122a','silver']]},
+ {id:'ikat',cat:'Sarees',name:'Ikat saree',fibre:'Cotton or silk',spec:'5.5 m saree with 0.8 m blouse piece',
+  note:'Yarns are tied and dyed before weaving, so each diamond has a soft feathered edge.',look:{...S,pat:'ikat',bw:.1,pl:.18,sheen:.5,shot:.2},
+  colours:[['Red and white','#b01325','#f5ece0','none'],['Black and white','#22222a','#f1ece4','none'],['Teal and cream','#0d6a70','#f3e6c8','none'],['Purple and gold','#5b2284','#efc14d','none']]},
+ {id:'bandhani',cat:'Sarees',name:'Bandhani saree',fibre:'Art silk, georgette or cotton',spec:'5.5 m saree with 0.8 m blouse piece',
+  note:'Tie-dyed dots scattered over a saturated ground, finished with a zari edge.',look:{...S,pat:'bandhani',bw:.08,pl:.18,sheen:.75,shot:.3},
+  colours:[['Red and yellow','#c4121e','#f6cf4a','gold'],['Green and white','#0f7a4a','#f4f0df','gold'],['Magenta','#c21c78','#f7dfb4','gold'],['Navy','#1a2a63','#f5efe2','silver']]},
+ {id:'tussar',cat:'Sarees',name:'Tussar silk saree',fibre:'Tussar (wild) silk',spec:'5.5 m saree with 0.8 m blouse piece',
+  note:'Naturally golden, dry-handed silk with a quiet border.',look:{...S,pat:'butti',bw:.1,pl:.2,sheen:.6,shot:.35},
+  colours:[['Honey','#c99a55','#8f1b2b','copper'],['Natural','#dcc49a','#1f5a50','copper'],['Rust','#ab4f27','#3b1b23','gold'],['Slate','#7a8794','#2b3a5e','silver']]},
+
+ {id:'satin-silk',cat:'Silk',name:'Satin silk yardage',fibre:'Mulberry silk or art silk satin',spec:'Dress and lining weights, by the metre',size:'w',
+  note:'Liquid drape and high shine for gowns, lehengas, shirts and linings.',look:{shape:'throw',pat:'plain',sheen:1.5,shot:.4},
+  colours:[['Lacquer red','#c20f22','#5b0614','none'],['Pearl','#efe9e2','#c9bfb6','none'],['Emerald','#07714f','#033325','none'],['Champagne','#d9b88a','#8c6236','none']]},
+ {id:'raw-silk',cat:'Silk',name:'Raw silk and dupion',fibre:'Silk or art silk dupion',spec:'By the metre, dyed to shade',
+  note:'Crisp slubbed cloth for blouses, sherwanis, jackets and furnishing.',look:{shape:'swirl',pat:'plain',sheen:.85,shot:1},
+  colours:[['Fuchsia','#c2185b','#e08a1a','none'],['Saffron','#e07b12','#b3123a','none'],['Teal','#0b7d84','#253d9b','none'],['Wine','#6d1030','#c26a1a','none']]},
+ {id:'brocade',cat:'Silk',name:'Zari brocade fabric',fibre:'Silk or art silk with metallic yarn',spec:'By the metre',
+  note:'All-over lattice for blouses, festive jackets and trims.',look:{shape:'swirl',pat:'jaal',sheen:1,shot:.4},
+  colours:[['Crimson','#a80f22','#5b0614','gold'],['Navy','#16255e','#0a1230','silver'],['Emerald','#0a6845','#053524','gold'],['Ivory','#efe5d3','#c9b48c','gold']]},
+ {id:'stole',cat:'Silk',name:'Silk stoles and dupattas',fibre:'Silk, art silk or silk blend',spec:'70 × 180 cm stole, 2.25 m dupatta',
+  note:'Fringed ends, woven borders, ready for retail.',look:{...S,pat:'ikat',bw:.07,pl:.13,fringe:1,size:[.72,.84],shot:.6},
+  colours:[['Coral','#e0503f','#fbe6d4','none'],['Ink','#1d2b57','#dfe6f2','none'],['Olive','#6e7430','#f2e3b0','none'],['Mulberry','#7b1a55','#f3cfd8','none']]},
+
+ {id:'quilt',cat:'Blankets',name:'Quilted silk blanket',fibre:'Silk or art silk shell, cotton or silk fill',spec:'Single, double and king',size:'w',
+  note:'Diamond-quilted, light and warm. Shell and lining can be different colours.',look:{shape:'throw',pat:'quilt',sheen:1.1,shot:.3},
+  colours:[['Garnet','#a30f28','#5d0817','none'],['Snow','#f3f0ec','#d5cdc6','none'],['Peacock','#0a6673','#053740','none'],['Old gold','#c2913a','#7a5216','none']]},
+ {id:'throw',cat:'Blankets',name:'Striped silk throw',fibre:'Silk and cotton blend',spec:'130 × 170 cm and larger',
+  note:'Wide woven bands for beds and sofas, with a zari line at each edge.',look:{shape:'throw',pat:'band',sheen:.8,shot:.3},
+  colours:[['Red and white','#f4efe8','#b5122a','gold'],['Blue and sand','#e6d6b8','#24458c','silver'],['Green and cream','#f1e8d0','#1d6546','gold'],['Plum and rose','#eab8c1','#64173f','silver']]},
+ {id:'bedcover',cat:'Blankets',name:'Jacquard bedcover',fibre:'Art silk or cotton jacquard',spec:'Single, double and king, with shams',
+  note:'Mango jacquard from corner to corner, reversible on request.',look:{shape:'throw',pat:'mango',sheen:.8,shot:.4},
+  colours:[['Ruby','#a5112b','#5d0817','gold'],['Ivory','#eee4d2','#cdb78f','gold'],['Violet','#4a2280','#250f45','silver'],['Forest','#155239','#09281b','gold']]},
+
+ {id:'poplin',cat:'Shirting',name:'Striped poplin shirting',fibre:'100% cotton or cotton blend',spec:'58 in / 147 cm wide, by the roll',
+  note:'Smooth, tight weave in business stripes.',look:{...F,pat:'stripe'},
+  colours:[['Red stripe','#f8f7f5','#c21a2c','none'],['Blue stripe','#f8f9fb','#2d63b8','none'],['Navy','#223057','#e9edf5','none'],['Green stripe','#f7f8f4','#2d7a55','none']]},
+ {id:'gingham',cat:'Shirting',name:'Gingham check shirting',fibre:'100% cotton',spec:'58 in / 147 cm wide, by the roll',size:'w',
+  note:'Yarn-dyed checks that stay sharp wash after wash.',look:{...F,pat:'check'},
+  colours:[['Red','#f8f6f3','#bf1427','none'],['Sky','#f6f9fb','#3b83c4','none'],['Black','#f5f5f3','#23232a','none'],['Lavender','#f8f6fb','#7758b3','none']]},
+ {id:'linen',cat:'Shirting',name:'Linen and linen blend',fibre:'Linen or linen cotton',spec:'58 in / 147 cm wide, by the roll',
+  note:'Dry, cool cloth with a natural slub for warm-weather shirts.',look:{...F,pat:'plain',sheen:.12},
+  colours:[['White','#f3f1ec','#d8d3c8','none'],['Brick','#b04a36','#6e2a1d','none'],['Sage','#93a486','#5e6e53','none'],['Denim blue','#50719c','#2c4568','none']]},
+
+ {id:'worsted',cat:'Suiting',name:'Herringbone suiting',fibre:'Wool blend or poly-viscose',spec:'58 in / 147 cm wide, suit lengths or rolls',size:'w',
+  note:'Classic broken zigzag for jackets, trousers and three-piece suits.',look:{...F,pat:'herringbone',sheen:.25},
+  colours:[['Charcoal','#2f3138','#6d717c','none'],['Oxblood','#4c1420','#8e3a48','none'],['Navy','#1b2747','#4a5c8e','none'],['Camel','#a8835a','#d1b28a','none']]},
+ {id:'pinstripe',cat:'Suiting',name:'Pinstripe suiting',fibre:'Wool blend or poly-viscose',spec:'58 in / 147 cm wide, suit lengths or rolls',
+  note:'A fine chalk line on a dark, clean-finished ground.',look:{...F,pat:'pinstripe',sheen:.3},
+  colours:[['Navy','#17223f','#d8deea','none'],['Black','#1c1c20','#c9c9cc','none'],['Grey','#565b66','#e4e6ea','none'],['Burgundy','#46121e','#e2b9bd','none']]},
+ {id:'houndstooth',cat:'Suiting',name:'Houndstooth jacketing',fibre:'Wool blend or poly-viscose',spec:'58 in / 147 cm wide, suit lengths or rolls',
+  note:'Two-tone broken check for sports jackets and skirts.',look:{...F,pat:'houndstooth',sheen:.15},
+  colours:[['Black and white','#f1efea','#202025','none'],['Red and black','#b01a2a','#1f1a1e','none'],['Brown','#e2cdaa','#5a3a24','none'],['Blue','#e6ebf2','#254478','none']]},
+ {id:'glen',cat:'Suiting',name:'Glen check trousering',fibre:'Poly-viscose or wool blend',spec:'58 in / 147 cm wide, by the roll',
+  note:'Pant-weight cloth with a crease that holds.',look:{...F,pat:'glen',sheen:.2},
+  colours:[['Silver grey','#d9dade','#3a3d47','none'],['Tan','#dcc8a6','#6a4a2e','none'],['Blue grey','#c3cddb','#2c3f63','none'],['Rosewood','#dfc0bd','#6e2732','none']]},
+];
+})();
